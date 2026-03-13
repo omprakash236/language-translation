@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Speech to Text</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Speech to Text + Sentiment Analysis</h2>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<input type="file" name="audio" required>
+
+<br>
+
+<button type="submit">Upload Audio</button>
+
+</form>
+
+{% if transcription %}
+<div class="result">
+<h3>Transcription</h3>
+<p>{{ transcription }}</p>
+</div>
+{% endif %}
+
+{% if sentiment %}
+<div class="result">
+<h3>Sentiment</h3>
+<p>{{ sentiment }}</p>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
